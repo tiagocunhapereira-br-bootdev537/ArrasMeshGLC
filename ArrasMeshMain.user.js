@@ -7,7 +7,7 @@
 // @match        https://*.arras.io/*
 // @grant        none
 // @run-at       document-idle
-// @license      MIT
+// @license      GPL-3.0-or-later
 // ==/UserScript==
 
 (() => {
