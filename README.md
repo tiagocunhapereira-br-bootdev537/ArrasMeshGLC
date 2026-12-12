@@ -18,3 +18,11 @@ Talk across **every** Arras.io server and sandbox (`#wpd`, `#wpa`, and more) in 
 
 ### 100% Open Source & Safe
 No game packet hooks, no token scraping, and full source code included for both the userscript and AutoHotkey v2 app.
+
+
+### Antivirus / VirusTotal Transparency
+Because `ArrasMeshMain.exe` is an unsigned AutoHotkey v2 executable that spawns a hidden PowerShell WebSocket bridge, 2 minor heuristic engines on VirusTotal (`Skyhigh` and `Zillya`) flag it as a generic `BehavesLike.Dropper` / `GenKryptik` false positive, while all major engines (Microsoft Defender, Malwarebytes, Bitdefender, Kaspersky, ESET, etc.) report it clean.
+
+* Prefer zero `.exe` warnings? Use **`ArrasMeshMain.user.js`** in Violentmonkey/Tampermonkey.
+* Want to verify the `.exe` yourself? Inspect `ArrasMeshMain.ahk` directly in this repository and compile it locally with official AutoHotkey v2.
+<img width="1319" height="643" alt="image" src="https://github.com/user-attachments/assets/0cc5dee8-83a8-447c-bedd-626c02423b22" />
