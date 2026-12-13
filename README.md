@@ -11,7 +11,6 @@ Talk across **every** Arras.io server and sandbox (`#wpd`, `#wpa`, and more) in 
 * **`Alt + G`** — Toggle chat visibility on/off
 * **`/nick <name>`** — Set and save your display name
 * **`/color <hex or name>`** — Customize your nickname color (e.g., `/color cyan` or `/color #ff6b6b`)
-* **`/sandbox <tag>`** — *(Windows `.exe` only)* Change your `[ahk]` client tag to your current server name
 * **`/playersactive`** — Check how many players are connected right now
 * **`/clear`** — Wipe your local chat window
 * **`/help`** — View all commands
