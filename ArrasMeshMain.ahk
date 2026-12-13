@@ -7,22 +7,20 @@
 ; it under the terms of the GNU Affero General Public License as published by
 ; the Free Software Foundation, either version 3 of the License, or
 ; (at your option) any later version.
-;
-; This program is distributed in the hope that it will be useful,
-; but WITHOUT ANY WARRANTY; without even the implied warranty of
-; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-; GNU Affero General Public License for more details.
 ; ============================================================================
 
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 
-global ConfigFile  := A_ScriptDir "\amc_config.ini"
+global ConfigDir  := A_AppData "\Arras Mesh Chat"
+if !DirExist(ConfigDir)
+    DirCreate(ConfigDir)
+global ConfigFile := ConfigDir "\amc_config.ini"
 
 global Nickname    := IniRead(ConfigFile, "User", "Nickname", "Unnamed")
 global NickColor   := IniRead(ConfigFile, "User", "Color", "#ffd166")
 global AdminPass   := IniRead(ConfigFile, "User", "AdminPass", "")
-global SandboxName := IniRead(ConfigFile, "User", "Sandbox", "ahk")
+global SandboxName := "ahk"
 global IsLoggedIn  := false
 global IsVisible   := true
 
@@ -41,11 +39,10 @@ Header.OnEvent("Click", (*) => PostMessage(0xA1, 2,,, MyGui))
 
 StatusText := MyGui.Add("Text", "x220 y7 w90 Right cF0AD4E BackgroundTrans", "Connecting...")
 
-ChatLog := MyGui.Add("Custom", "ClassRICHEDIT50W x10 y28 w300 h134 +0x200804 -Tabstop")
+ChatLog := MyGui.Add("Custom", "ClassRICHEDIT50W x10 y28 w300 h134 +0x000844 -Tabstop")
 SendMessage(0x0443, 0, 0x181414, ChatLog)
 SendMessage(0x00D3, 3, (6 << 16) | 6, ChatLog)
 DllCall("uxtheme\SetWindowTheme", "Ptr", ChatLog.Hwnd, "Str", "", "Str", "")
-DllCall("user32\ShowScrollBar", "Ptr", ChatLog.Hwnd, "Int", 1, "Int", 0)
 
 MsgInput := MyGui.Add("Edit", "x10 y168 w300 h22 -E0x200 Background1E1E26 cFFFFFF")
 
@@ -275,7 +272,6 @@ AppendRich(txt, bgrColor := 0xE6E6E6, bold := false, italic := false) {
     SendMessage(0x0444, 1, cf, ChatLog)
 
     SendMessage(0x00C2, 0, StrPtr(txt), ChatLog)
-    DllCall("user32\ShowScrollBar", "Ptr", ChatLog.Hwnd, "Int", 1, "Int", 0)
     SendMessage(0x0115, 7, 0, ChatLog)
 }
 
@@ -373,7 +369,7 @@ SendChatMessage(*) {
 
         if (cmd = "/help" || cmd = "/?") {
             extra := IsLoggedIn ? " | /admin-clear | /logout" : ""
-            AddSystemMsg("Commands: /nick <name> | /sandbox <tag> | /color <hex> | /clear | /playersactive" extra)
+            AddSystemMsg("Commands: /nick <name> | /color <hex> | /clear | /playersactive" extra)
         } else if (cmd = "/nick") {
             if (arg = "") {
                 AddSystemMsg("Usage: /nick <name> (Current: " Nickname ")")
@@ -381,14 +377,6 @@ SendChatMessage(*) {
                 Nickname := SubStr(arg, 1, 24)
                 IniWrite(Nickname, ConfigFile, "User", "Nickname")
                 AddSystemMsg("Nickname saved as: " Nickname)
-            }
-        } else if (cmd = "/sandbox") {
-            if (arg = "") {
-                AddSystemMsg("Usage: /sandbox <tag> (Current: " SandboxName ")")
-            } else {
-                SandboxName := SubStr(arg, 1, 24)
-                IniWrite(SandboxName, ConfigFile, "User", "Sandbox")
-                AddSystemMsg("Sandbox tag set to: " SandboxName)
             }
         } else if (cmd = "/color") {
             if (arg = "") {
