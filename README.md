@@ -25,4 +25,4 @@ Because `ArrasMeshMain.exe` is an unsigned AutoHotkey v2 executable that spawns 
 
 * Prefer zero `.exe` warnings? Use **`ArrasMeshMain.user.js`** in Violentmonkey/Tampermonkey.
 * Want to verify the `.exe` yourself? Inspect `ArrasMeshMain.ahk` directly in this repository and compile it locally with official AutoHotkey v2.
-<img width="1319" height="643" alt="image" src="https://github.com/user-attachments/assets/0cc5dee8-83a8-447c-bedd-626c02423b22" />
+<img width="1320" height="642" alt="image" src="https://github.com/user-attachments/assets/048def00-f10c-4cc5-952d-bb4d6f0cc199" />
